@@ -274,9 +274,9 @@ export function createBoardRenderer(canvas) {
       }
     }
 
-    // A clear grid: every tile edge stays visible at thumbnail size without fighting the art.
-    ctx.strokeStyle = 'rgba(186, 220, 214, 0.19)';
-    ctx.lineWidth = 1.25;
+    // A restrained grid: enough to read distances, never enough to fight the art.
+    ctx.strokeStyle = 'rgba(170, 210, 205, 0.10)';
+    ctx.lineWidth = 1;
     for (let x = 0; x <= BOARD.cols; x += 1) {
       const px = BOARD.x + x * BOARD.tile + 0.5;
       ctx.beginPath();
@@ -344,20 +344,13 @@ export function createBoardRenderer(canvas) {
   function drawAttackTiles(ui) {
     if (ui.attackTiles === null || ui.showAttack !== true) return;
     ctx.save();
-    // A light wash plus a dark-underlined bright dash: the threat band reads on light stone,
-    // dark water and reeds alike, and the wash is thin enough that terrain stays visible.
-    ctx.setLineDash([10, 4]);
+    ctx.strokeStyle = PALETTE.attackEdge;
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([8, 4]);
     for (const tile of ui.attackTiles.values()) {
       const px = BOARD.x + tile.x * BOARD.tile;
       const py = BOARD.y + tile.y * BOARD.tile;
-      ctx.fillStyle = PALETTE.attack;
-      ctx.fillRect(px + 3, py + 3, BOARD.tile - 6, BOARD.tile - 6);
-      ctx.strokeStyle = 'rgba(24, 9, 7, 0.6)';
-      ctx.lineWidth = 5.5;
-      ctx.strokeRect(px + 4, py + 4, BOARD.tile - 8, BOARD.tile - 8);
-      ctx.strokeStyle = PALETTE.attackEdge;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(px + 4, py + 4, BOARD.tile - 8, BOARD.tile - 8);
+      ctx.strokeRect(px + 4.5, py + 4.5, BOARD.tile - 9, BOARD.tile - 9);
     }
     ctx.restore();
   }
