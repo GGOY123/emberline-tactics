@@ -1,8 +1,10 @@
 // Deterministic screenshot states behind ?shot=cover|forecast|ability|victory&seed=7.
-// Each one starts from the real createGame rules for that seed, then places a plausible
-// mid-battle layout so the frame shows a specific judge-facing moment: selection + ranges +
-// forecast, a full modifier list, a Tide Push into water, or the map-clear overlay. No shot
-// runs the live loop; main.js paints the staged state twice and sets window.__shotReady.
+// Cover and forecast stage on Map I, ability on Map II and victory on Map III so the four
+// judge-facing frames show all three maps. Each one starts from the real createGame rules
+// for that seed and map, then places a plausible mid-battle layout so the frame shows a
+// specific moment: selection + ranges + forecast, a full modifier list, a Tide Push into
+// water, or the map-clear overlay. No shot runs the live loop; main.js paints the staged
+// state twice and sets window.__shotReady.
 
 import { createGame, addLog, moveAllowance } from './state.js';
 import { computeForecast } from './combat.js';
@@ -151,20 +153,20 @@ function forecastShot(seed) {
 }
 
 function abilityShot(seed) {
-  const state = createGame(seed, 0);
+  const state = createGame(seed, 1);
   state.round = 4;
   state.stats.rounds = 4;
   const noor = unit(state, 'noor');
   const sella = unit(state, 'sella');
   const wraith = unit(state, 'wraith');
-  place(noor, 3, 2);
-  place(wraith, 4, 2);
+  place(noor, 3, 1);
+  place(wraith, 4, 1);
   place(sella, 3, 3);
   place(unit(state, 'wraith', 1), 5, 3);
   place(unit(state, 'wraith', 2), 4, 4);
   place(unit(state, 'bram'), 2, 3);
   place(unit(state, 'kit'), 2, 4);
-  place(unit(state, 'brute'), 8, 3);
+  place(unit(state, 'wraith', 3), 8, 3);
   place(unit(state, 'archer', 0), 9, 1);
   place(unit(state, 'archer', 1), 9, 5);
   place(unit(state, 'bell'), 11, 2);
@@ -172,11 +174,11 @@ function abilityShot(seed) {
   state.phase = 'action';
   noor.moved = true;
   noor.moveSpent = 2;
-  noor.origin = { x: 2, y: 2 };
+  noor.origin = { x: 1, y: 1 };
   state.log = [];
   addLog(state, 'Round 4 — the shallows glow under Sella’s lantern.', 'warm');
   addLog(state, 'Noor calls the tide; the wraith has water behind it.', 'good');
-  addLog(state, 'Lantern-lit wraiths have no evasion left.', 'good');
+  addLog(state, 'Lantern light burns on the wraith; evasion is all it has left.', 'good');
   addLog(state, 'Tide Push: two tiles, +4 damage and slowed in water.', 'muted');
 
   const ui = makeUi(state, seed, 'ability');
@@ -196,7 +198,7 @@ function abilityShot(seed) {
 }
 
 function victoryShot(seed) {
-  const state = createGame(seed, 0);
+  const state = createGame(seed, 2);
   state.over = true;
   state.winner = 'heroes';
   state.phase = 'victory';

@@ -1,6 +1,6 @@
 // Unit sprites and the information that sits on them: bold canvas silhouettes with white
 // hero outlines, HP bars, class icons, active bounce and gold ring, guard/slow marks, and
-// the enemy intent arrow that appears before an ash unit moves. 52px figures, no images.
+// the enemy intent arrow that appears before an ash unit moves. ~56px figures, no images.
 
 import { BOARD, PALETTE } from './config.js';
 import { activeUnit } from './state.js';
@@ -25,96 +25,113 @@ function outline(ctx, colour, width = 2) {
 }
 
 function drawWarden(ctx, time) {
-  // Shield and maul, broad shoulders: the front-line silhouette.
+  // Broad pauldrons, a tall gold-rimmed shield and a maul: the widest hero silhouette.
+  const breathe = Math.sin(time * 2.2) * 0.6;
+  ctx.fillStyle = '#43545c';
+  ctx.beginPath();
+  ctx.arc(-13, -9 + breathe, 7, 0, TAU);
+  ctx.arc(13, -9 + breathe, 7, 0, TAU);
+  ctx.fill();
   ctx.fillStyle = '#35434a';
-  roundRect(ctx, -15, -12, 30, 30, 8);
+  roundRect(ctx, -15, -12 + breathe, 30, 30, 9);
   ctx.fill();
-  outline(ctx, PALETTE.heroWhite, 2.2);
+  outline(ctx, PALETTE.heroWhite, 2.4);
   ctx.fillStyle = PALETTE.heroGold;
-  roundRect(ctx, -10, -6, 20, 20, 5);
+  roundRect(ctx, -9, -7 + breathe, 18, 19, 5);
   ctx.fill();
-  ctx.fillStyle = '#d9ad55';
+  // Helmet with a dark visor slit.
+  ctx.fillStyle = '#e8bd63';
   ctx.beginPath();
-  ctx.arc(0, -19, 9, 0, TAU);
+  ctx.arc(0, -21 + breathe, 9.5, 0, TAU);
   ctx.fill();
-  outline(ctx, PALETTE.heroWhite, 1.6);
+  outline(ctx, PALETTE.heroWhite, 1.8);
   ctx.fillStyle = '#203238';
-  ctx.fillRect(-6, -21, 12, 4);
-  // Maul.
-  ctx.strokeStyle = '#b98546';
-  ctx.lineWidth = 4;
+  ctx.fillRect(-6.5, -23 + breathe, 13, 4.5);
+  // Maul, held out to the right.
+  ctx.strokeStyle = '#a97b41';
+  ctx.lineWidth = 4.5;
   ctx.beginPath();
-  ctx.moveTo(16, -11);
-  ctx.lineTo(18, 13);
+  ctx.moveTo(18, -10 + breathe);
+  ctx.lineTo(20, 14);
   ctx.stroke();
-  ctx.fillStyle = '#8b9394';
-  roundRect(ctx, 11, -17, 14, 11, 3);
+  ctx.fillStyle = '#9aa4a6';
+  roundRect(ctx, 12, -18 + breathe, 15, 12, 3);
   ctx.fill();
-  outline(ctx, PALETTE.heroWhite, 1.5);
-  // Shield.
-  ctx.fillStyle = '#33555a';
-  roundRect(ctx, -27, -9, 14, 25, 5);
+  outline(ctx, PALETTE.heroWhite, 1.8);
+  // The shield is the read: broad, gold-rimmed, teal boss.
+  ctx.fillStyle = '#35616a';
+  roundRect(ctx, -28, -13, 16, 29, 6);
   ctx.fill();
-  outline(ctx, PALETTE.heroGold, 2);
+  outline(ctx, PALETTE.heroGold, 2.6);
+  ctx.strokeStyle = 'rgba(246, 201, 107, 0.5)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(-20, -8);
+  ctx.lineTo(-20, 11);
+  ctx.stroke();
   ctx.fillStyle = PALETTE.heroTeal;
   ctx.beginPath();
-  ctx.arc(-20, 3, 3.4, 0, TAU);
+  ctx.arc(-20, 1, 3.8, 0, TAU);
   ctx.fill();
 }
 
 function drawArcher(ctx, time) {
-  // Bow and a real glowing lantern: Sella's aura source is on the sprite.
-  const glow = ctx.createRadialGradient(-13, -1, 1, -13, -1, 20);
-  glow.addColorStop(0, 'rgba(255, 220, 140, 0.65)');
+  // A thin frame, a tall bow and a hanging lantern: Sella's aura source is on the sprite.
+  const sway = Math.sin(time * 1.8) * 0.6;
+  const glow = ctx.createRadialGradient(-13, -1, 1, -13, -1, 21);
+  glow.addColorStop(0, 'rgba(255, 220, 140, 0.7)');
   glow.addColorStop(1, 'rgba(255, 190, 90, 0)');
   ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(-13, -1, 20, 0, TAU);
+  ctx.arc(-13, -1, 21, 0, TAU);
   ctx.fill();
+  // Slim body and a teal mantle, the archer's accent.
   ctx.fillStyle = '#3c4b46';
-  roundRect(ctx, -9, -10, 18, 29, 7);
+  roundRect(ctx, -8, -11 + sway, 16, 30, 7);
   ctx.fill();
   outline(ctx, PALETTE.heroWhite, 2);
   ctx.fillStyle = PALETTE.heroTeal;
   ctx.beginPath();
-  ctx.moveTo(-11, 16);
-  ctx.lineTo(0, 21);
-  ctx.lineTo(11, 16);
-  ctx.lineTo(7, 2);
-  ctx.lineTo(-7, 2);
+  ctx.moveTo(-10, 16 + sway);
+  ctx.lineTo(0, 21 + sway);
+  ctx.lineTo(10, 16 + sway);
+  ctx.lineTo(7, 3 + sway);
+  ctx.lineTo(-7, 3 + sway);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = PALETTE.heroGold;
   ctx.beginPath();
-  ctx.arc(0, -18, 8.5, 0, TAU);
+  ctx.arc(0, -19 + sway, 8.5, 0, TAU);
   ctx.fill();
   outline(ctx, PALETTE.heroWhite, 1.5);
+  // The bow: a larger arc than any other sprite carries.
   ctx.strokeStyle = '#d8b874';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.4;
   ctx.beginPath();
-  ctx.arc(16, -1, 16, -Math.PI / 2, Math.PI / 2);
+  ctx.arc(12, -1, 15, -Math.PI / 2, Math.PI / 2);
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(238, 243, 238, 0.75)';
+  ctx.strokeStyle = 'rgba(238, 243, 238, 0.85)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(16, -17);
-  ctx.lineTo(16, 15);
+  ctx.moveTo(12, -16);
+  ctx.lineTo(12, 14);
   ctx.stroke();
+  // Lantern on the bow hand.
   ctx.fillStyle = PALETTE.lanternGlow;
   ctx.beginPath();
   ctx.arc(-13, -1, 5, 0, TAU);
   ctx.fill();
   ctx.strokeStyle = '#7b5a2e';
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(-13, -6);
   ctx.lineTo(-13, -12);
-  ctx.lineTo(-7, -12);
+  ctx.lineTo(-6, -12);
   ctx.stroke();
 }
 
 function drawTidecaller(ctx, time) {
-  // Robe, staff, and a curling wave: Noor reads as the support caster.
+  // Tall robe, a cyan wave band and an orbed staff: the support caster's read.
   ctx.fillStyle = '#2e4550';
   ctx.beginPath();
   ctx.moveTo(-12, 17);
@@ -132,92 +149,106 @@ function drawTidecaller(ctx, time) {
   ctx.lineTo(-12, 17);
   ctx.closePath();
   ctx.fill();
+  // Rising wave crease across the robe.
+  ctx.strokeStyle = PALETTE.heroTeal;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-8, 4);
+  ctx.quadraticCurveTo(-2, 8, 3, 4);
+  ctx.quadraticCurveTo(7, 1, 10, 5);
+  ctx.stroke();
   ctx.fillStyle = PALETTE.heroTeal;
   ctx.beginPath();
-  ctx.arc(0, -17, 8, 0, TAU);
+  ctx.arc(0, -18, 8, 0, TAU);
   ctx.fill();
   outline(ctx, PALETTE.heroWhite, 1.5);
+  // Staff with a water orb and two rings.
   ctx.strokeStyle = '#b98546';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(18, -22);
+  ctx.moveTo(18, -21);
   ctx.lineTo(18, 17);
   ctx.stroke();
   ctx.strokeStyle = PALETTE.heroTeal;
   ctx.lineWidth = 2.3;
   ctx.beginPath();
-  ctx.arc(18, -24, 7, 0, Math.PI * 1.6);
+  ctx.arc(18, -23, 7, 0, Math.PI * 1.6);
   ctx.stroke();
-  // Water orb at the staff head.
   ctx.fillStyle = '#8fe6e0';
   ctx.beginPath();
-  ctx.arc(18, -24, 3.5 + Math.sin(time * 3) * 0.7, 0, TAU);
+  ctx.arc(18, -23, 4 + Math.sin(time * 3) * 0.7, 0, TAU);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(143, 230, 224, 0.55)';
+  ctx.strokeStyle = 'rgba(143, 230, 224, 0.6)';
   ctx.lineWidth = 1;
   for (let ring = 0; ring < 2; ring += 1) {
     ctx.beginPath();
-    ctx.arc(18, -24, 6 + ring * 4, 0, TAU);
+    ctx.arc(18, -23, 6 + ring * 4, 0, TAU);
     ctx.stroke();
   }
 }
 
 function drawSkirmisher(ctx, time) {
-  // Low hood, twin knives, light feet.
+  // Lean hooded frame with twin knives held wide: the skirmisher's whole silhouette.
+  const step = Math.sin(time * 4) * 1.2;
+  ctx.save();
+  ctx.rotate(-0.12);
   ctx.fillStyle = '#24383d';
   ctx.beginPath();
-  ctx.moveTo(-15, 16);
-  ctx.lineTo(-9, -10);
-  ctx.lineTo(0, -22);
-  ctx.lineTo(9, -10);
-  ctx.lineTo(15, 16);
+  ctx.moveTo(-14, 13 + step);
+  ctx.lineTo(-8, -10);
+  ctx.lineTo(0, -23);
+  ctx.lineTo(8, -10);
+  ctx.lineTo(14, 13 - step);
+  ctx.lineTo(6, 10);
+  ctx.lineTo(0, 14);
+  ctx.lineTo(-6, 10);
   ctx.closePath();
   ctx.fill();
   outline(ctx, PALETTE.heroWhite, 2);
+  // Hood and mask.
   ctx.fillStyle = '#203035';
   ctx.beginPath();
-  ctx.moveTo(-10, -10);
-  ctx.lineTo(0, -22);
-  ctx.lineTo(10, -10);
-  ctx.lineTo(5, -6);
-  ctx.lineTo(-5, -6);
+  ctx.moveTo(-9, -10);
+  ctx.lineTo(0, -23);
+  ctx.lineTo(9, -10);
+  ctx.lineTo(5, -5);
+  ctx.lineTo(-5, -5);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = PALETTE.heroTeal;
-  ctx.beginPath();
-  ctx.arc(0, -10, 6, 0, TAU);
-  ctx.fill();
+  ctx.fillRect(-5, -11, 10, 2.4);
   ctx.fillStyle = '#0d171a';
-  ctx.fillRect(-5, -12, 10, 2.6);
+  ctx.fillRect(-4.5, -12.2, 9, 1);
   ctx.fillStyle = PALETTE.heroGold;
   ctx.beginPath();
-  ctx.arc(-11, 6, 3, 0, TAU);
+  ctx.arc(-9, 5, 3, 0, TAU);
   ctx.fill();
-  // Twin knives.
-  ctx.strokeStyle = '#d7e2df';
+  // Twin knives, angled out and up.
+  ctx.strokeStyle = '#e6efec';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(-16, -2);
+  ctx.lineTo(-25, -15);
+  ctx.moveTo(16, -2);
+  ctx.lineTo(25, -15);
+  ctx.stroke();
+  ctx.strokeStyle = '#8a642f';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
-  ctx.moveTo(-17, 0);
-  ctx.lineTo(-25, -13);
-  ctx.moveTo(17, 0);
-  ctx.lineTo(25, -13);
-  ctx.stroke();
-  ctx.strokeStyle = '#7b5a2e';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(-15, 4);
-  ctx.lineTo(-17, 0);
-  ctx.moveTo(15, 4);
-  ctx.lineTo(17, 0);
+  ctx.moveTo(-14, 2);
+  ctx.lineTo(-16, -2);
+  ctx.moveTo(14, 2);
+  ctx.lineTo(16, -2);
   ctx.stroke();
   ctx.strokeStyle = 'rgba(246, 201, 107, 0.6)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(-14, 14);
-  ctx.lineTo(-20, 20);
-  ctx.moveTo(14, 14);
-  ctx.lineTo(20, 20);
+  ctx.moveTo(-13, 12);
+  ctx.lineTo(-19, 18);
+  ctx.moveTo(13, 12);
+  ctx.lineTo(19, 18);
   ctx.stroke();
+  ctx.restore();
 }
 
 function drawWraith(ctx, time) {
@@ -639,7 +670,7 @@ export function createUnitRenderer() {
         ctx.lineWidth = 1.5;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.arc(centre.x, centre.y - 2, 27, 0, TAU);
+        ctx.arc(centre.x, centre.y - 2, 29, 0, TAU);
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -648,25 +679,26 @@ export function createUnitRenderer() {
         ctx.strokeStyle = `rgba(255, 128, 100, ${pulse.toFixed(3)})`;
         ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.arc(centre.x, centre.y - 1, 29, 0, TAU);
+        ctx.arc(centre.x, centre.y - 1, 31, 0, TAU);
         ctx.stroke();
       }
 
       // Shadow keeps every silhouette grounded on the causeway.
       ctx.fillStyle = 'rgba(4, 10, 12, 0.34)';
       ctx.beginPath();
-      ctx.ellipse(centre.x, centre.y + 20, 20, 6, 0, 0, TAU);
+      ctx.ellipse(centre.x, centre.y + 20, 21, 6.5, 0, 0, TAU);
       ctx.fill();
 
       ctx.save();
       ctx.translate(centre.x, centre.y + bounce);
+      ctx.scale(1.08, 1.08);
       const sprite = SPRITES[unit.sprite] ?? drawWraith;
       sprite(ctx, time);
       ctx.restore();
 
-      drawHpBar(ctx, unit, centre.x, centre.y - 34 + bounce);
-      drawClassIcon(ctx, unit, centre.x, centre.y - 48 + bounce);
-      drawStatusMarks(ctx, unit, centre.x + 9, centre.y - 46 + bounce, time);
+      drawHpBar(ctx, unit, centre.x, centre.y - 36 + bounce);
+      drawClassIcon(ctx, unit, centre.x, centre.y - 50 + bounce);
+      drawStatusMarks(ctx, unit, centre.x + 9, centre.y - 48 + bounce, time);
     }
   }
   return { draw };

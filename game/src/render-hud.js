@@ -388,7 +388,7 @@ function drawResult(ctx, state, ui) {
   ctx.stroke();
   text(ctx, prompt, FIELD.width / 2, y + height - 38, 14, victory ? PALETTE.heroGold : PALETTE.enemyCoral, 'center', '700');
   if (ui.shotName === 'victory') {
-    text(ctx, 'Map I clear — the lantern road holds.', FIELD.width / 2, y + height - 82, 11, PALETTE.muted, 'center');
+    text(ctx, `Map ${state.map.numeral} clear — the lantern road holds.`, FIELD.width / 2, y + height - 82, 11, PALETTE.muted, 'center');
   }
 }
 
